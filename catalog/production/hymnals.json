@@ -1,0 +1,15 @@
+{
+  "format": "basic-bible-repo",
+  "schemaVersion": 1,
+  "repo": {
+    "id": "official",
+    "name": "From Gravel Hill Bible (official)",
+    "description": "Hymn books distributed by From Gravel Hill Enterprises with confirmed rights.",
+    "maintainer": "From Gravel Hill Enterprises",
+    "homepage": "https://github.com/Atrion/bible-data",
+    "takedownContact": "https://github.com/Atrion/bible-data/issues/new?template=takedown.md"
+  },
+  "hymnals": [],
+  "withdrawn": [],
+  "bibles": []
+}
