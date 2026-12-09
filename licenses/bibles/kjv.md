@@ -2,8 +2,8 @@
 
 ## Source Files Reviewed
 
-- `English/kjv/eng-kjv2006_usfx/eng-kjv2006metadata.xml`
-- `English/kjv/eng-kjv2006_usfm/copr.htm`
+- `bibles/English/kjv/eng-kjv2006_usfx/eng-kjv2006metadata.xml`
+- `bibles/English/kjv/eng-kjv2006_usfm/copr.htm`
 
 ## Rights Summary
 

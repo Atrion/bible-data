@@ -2,7 +2,8 @@
 
 ## Source Files Reviewed
 
-- `English/web/eng-web.usfx.xml`
+- `bibles/English/web/eng-web.usfx.xml` (since 2026-12-06 the current eBible.org
+  `engwebp` edition; its metadata is in `bibles/English/web/eng-web_usfx/`)
 
 ## Rights Summary
 

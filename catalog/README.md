@@ -6,8 +6,8 @@ This folder contains machine-readable catalogs for the From Gravel Hill Bible ap
 
 - `production/bibles.json`
   Cleared or provisionally-cleared Bible download catalog for the app.
-- `testing/ebible_list.json`
-  Testing snapshot from eBible.org. Useful for parser and UI work, but not a
+- `../ebible_list.json`
+  Testing snapshot from eBible.org (the app's last-resort fallback list). Useful for parser and UI work, but not a
   production distribution list.
 - `research/pending_review.json`
   A holding area for translations or hymnbooks that still need rights review.
@@ -44,6 +44,25 @@ download metadata:
   Upstream source or project page.
 - `licenseNotesPath`
   Path in this repo to the detailed review notes.
+
+## Language names
+
+- `languageName`: the language's English name. The app groups and filters
+  translations by it, so every translation in one language must use the same
+  value.
+- `nativeLanguageName`: the language's name in that language (`Deutsch`).
+- `languageNames`: the language's name in each app language, keyed by
+  locale code (`en`, `de`, `es`, `fr`, `zh`).
+
+The app's language picker shows `nativeLanguageName (languageNames[app
+language])`, e.g. `Deutsch (German)`, or one name when both match.
+
+## Artifact formats
+
+`sqlite_gz` is a gzipped prebuilt database hosted on a GitHub Release (see the
+main README). App versions that predate it ignore it and use the next
+artifact, usually `usfx`. `source` records where a text came from
+(`{"provider": "eBible.org", "id": "<eBible id>"}`).
 
 Unknown JSON fields are intentionally allowed so the app can safely ignore
 rights metadata it does not use yet.

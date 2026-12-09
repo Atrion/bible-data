@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-04-15T00:00:56Z",
+  "updatedAt": "2026-12-06T00:00:00Z",
   "translations": [
     {
       "id": "kud",
@@ -28528,31 +28528,6 @@
       ]
     },
     {
-      "id": "ronlsb",
-      "sourceId": "ronlsb",
-      "name": "Romanian Free Holy Bible",
-      "language": "ronlsb",
-      "languageName": "Romanian",
-      "description": "Romanian Free Holy Bible in Romanian with USFX and USFM source artifacts from eBible.org.",
-      "enabled": true,
-      "bundledByDefault": false,
-      "displayOrder": 11420,
-      "artifacts": [
-        {
-          "format": "usfx",
-          "downloadUrl": "https://ebible.org/Scriptures/ronlsb_usfx.zip",
-          "fileName": "ronlsb_usfx.zip",
-          "isPreferred": true
-        },
-        {
-          "format": "usfm",
-          "downloadUrl": "https://ebible.org/Scriptures/ronlsb_usfm.zip",
-          "fileName": "ronlsb_usfm.zip",
-          "isPreferred": false
-        }
-      ]
-    },
-    {
       "id": "rol",
       "sourceId": "rol",
       "name": "Romblomanon NT",
@@ -33098,31 +33073,6 @@
           "format": "usfm",
           "downloadUrl": "https://ebible.org/Scriptures/tew_usfm.zip",
           "fileName": "tew_usfm.zip",
-          "isPreferred": false
-        }
-      ]
-    },
-    {
-      "id": "thantv",
-      "sourceId": "thantv",
-      "name": "New Thai Version",
-      "language": "thantv",
-      "languageName": "Thai",
-      "description": "New Thai Version in Thai with USFX and USFM source artifacts from eBible.org.",
-      "enabled": true,
-      "bundledByDefault": false,
-      "displayOrder": 13250,
-      "artifacts": [
-        {
-          "format": "usfx",
-          "downloadUrl": "https://ebible.org/Scriptures/thantv_usfx.zip",
-          "fileName": "thantv_usfx.zip",
-          "isPreferred": true
-        },
-        {
-          "format": "usfm",
-          "downloadUrl": "https://ebible.org/Scriptures/thantv_usfm.zip",
-          "fileName": "thantv_usfm.zip",
           "isPreferred": false
         }
       ]

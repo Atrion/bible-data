@@ -2,11 +2,6 @@
 
 Data repository for the From Gravel Hill Bible app.
 
-''
-https://raw.githubusercontent.com/Atrion/bible-data/main/catalog/testing/ebible_list.json
-''
-
-
 This repo now separates:
 
 - production-ready catalogs that are intended to drive in-app downloads
@@ -21,9 +16,7 @@ bible-data/
   catalog/
     translations.json
     production/
-      bibles.json
-    testing/
-      ebible_list.json
+      bibles.json         (what the app downloads from)
     research/
       pending_review.json
   docs/
@@ -44,17 +37,46 @@ bible-data/
       kjv.md
       kjvcpb.md
       web.md
-  English/
-    ...
-  BiblesDatabases/
-  Hymn Books/
+      ebible-public-domain.md
+  ebible_list.json        (full eBible.org list: testing only, not cleared)
+  bibles/                 (Bible texts; hymn books are never stored here)
+    <Language>/<id>/      (one folder per language, one per translation)
+      English/kjv/eng-kjv2006_usfx.xml
+      German/lut1912/deu1912_usfx.zip
+      ...
 ```
+
+Each translation folder holds the source text (USFX XML, or eBible's USFX
+zip) plus eBible's metadata when there is any. The folder name is the
+translation's id, which the app also shows as its abbreviation.
+
+## Prebuilt databases (GitHub Releases)
+
+The app downloads Bibles as prebuilt, gzipped SQLite databases so phones
+don't have to parse them. They are too big for git (about 60 MB each
+unzipped), so they live as assets on a GitHub Release named
+`sqlite-v<parser version>`, e.g.
+`https://github.com/Atrion/bible-data/releases/download/sqlite-v6/bsb.sqlite.gz`.
+Each catalog entry lists that file as a `sqlite_gz` artifact, next to the
+source file the web app and older app versions use.
+
+To rebuild them (after the app's parser version changes, or a text is
+updated), from the `basic_bible` app repo:
+
+```sh
+flutter test tool/bibles/build_catalog_sqlite_test.dart \
+    --dart-define=BIBLE_MANIFEST=/path/to/manifest.json --dart-define=FORCE=true
+```
+
+then upload the `*.sqlite.gz` files to a new `sqlite-v<N>` release and
+update each `sqlite_gz` artifact's URL, `sizeBytes` and `sha256`.
+
 
 ## Safety Rules
 
 - `catalog/production/bibles.json` is the source of truth for content that you
   currently believe you can legally bundle or offer for download.
-- `catalog/testing/ebible_list.json` is a testing snapshot and must not be
+- `ebible_list.json` is a testing snapshot and must not be
   treated as a cleared production catalog.
 - `catalog/research/pending_review.json` is for sources you are investigating.
 - If rights are unclear, do not mirror or distribute the content from this repo
@@ -91,7 +113,8 @@ needed, per song.
   it from its repository screen. File formats are defined in `schemas/`.
 - Full hymn texts are **not** stored in this public repo. The working files in
   `hymnbooks/` are local only and must stay untracked.
-- Takedown requests use the issue template in `.github/ISSUE_TEMPLATE/`.
+- Takedown requests: email contact@joshuamc.ca (private) or the issue
+  template in `.github/ISSUE_TEMPLATE/` (public).
 
 ## Current Production Catalog
 

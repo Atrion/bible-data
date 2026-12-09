@@ -19,4 +19,4 @@ testing-only, or still pending review.
    - `licenseUrl`
    - `licenseNotesPath`
 4. If the rights are unclear, keep the item in `catalog/research` or
-   `catalog/testing`, not `catalog/production`.
+   `ebible_list.json`, not `catalog/production`.
